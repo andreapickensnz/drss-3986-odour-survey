@@ -12,7 +12,7 @@ RSHL v6 shows each warrant recipient input when its warrant is shown. A contact 
 
 RSHL v7 adds Survey Time beside Survey Date in the Key Information Bar, as on other RSHL surveys. Survey Date/Time replaces "Date of survey". Fieldwork now shows the Key Information Bar at the top of the survey.
 
-RSHL v8 removes "360° assessment required": adding a 360 assessment records that one was done. On-site investigation required moves to the end of Initial Impression, 360 Degree Survey holds only the +360 assessment block, and Contact becomes its own section after Source on site investigation. The +360 assessment and Add Contact buttons are always shown, with no help text, because the system cannot hide them or show help text beside them.
+RSHL v8 removes "360° assessment required": adding a 360 assessment records that one was done. On-site investigation required moves to the end of Initial Impression, 360 Degree Survey holds only the +360 assessment block, and Contact becomes its own section after Source on site investigation. The +360 assessment and Add Contact buttons are always shown, because the system cannot hide them.
 
 ## Previous
 
