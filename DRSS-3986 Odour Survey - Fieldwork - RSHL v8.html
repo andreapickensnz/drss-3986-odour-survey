@@ -1427,7 +1427,7 @@ window.ODOUR_SURVEY = {
 		readerNotes: [
 			{
 				heading: "Three passes, each one optional after the first.",
-				text: "The officer starts at the place where the odour is alleged and records an initial impression: wind, then ten fixed minute readings, entering each time manually, of how strong the odour is, what it smells like and how pleasant it is. From that they decide whether there is a nuisance and whether an on-site investigation is required. A 360 assessment is optional: one set of readings at each different site around the alleged source — upwind, downwind and so on — added with +360 assessment. Adding at least one site records that a 360 assessment was done; adding none records that it was not. If the source can be identified they complete an on-site investigation, and On-site investigation required = Yes switches those parts on."
+				text: "The officer starts at the place where the odour is alleged and records an initial impression: wind, then ten fixed minute readings, entering each time manually, of how strong the odour is, what it smells like and how pleasant it is. From that they decide whether there is a nuisance and whether an on-site investigation is required. A 360 assessment is optional: one set of readings at each different site around the alleged source — upwind, downwind and so on — added with +360 assessment. The officer answers 360° assessment undertaken? to record whether one was done, including when no sites are added. That answer is a record only: +360 assessment is always available. If the source can be identified they complete an on-site investigation, and On-site investigation required = Yes switches those parts on."
 			},
 		]
 	},
@@ -1606,6 +1606,16 @@ window.ODOUR_SURVEY = {
 					headless: true,
 					fields: [
 						{
+							id: "assessmentUndertaken",
+							label: "360° assessment undertaken?",
+							type: "boolean",
+							options: ["Yes", "No"],
+							value: "No",
+							origin: "wording",
+							detail: "Renamed from 360° assessment required. Heather (RSHL), after checking with Rachel, DRSS-3986, 14 December 2026: “Can we reword to 360° assessment undertaken? Yes/No (non-conditional)? Then there is a documented decision if no 360 survey parts are added.”",
+							decision: "A record only. It does not show or hide anything: the +360 assessment button and the questions inside each site stay available whatever the answer. No means the officer decided a 360 assessment was not done."
+						},
+						{
 							id: "onsiteRequired",
 							label: "On-site investigation required",
 							type: "boolean",
@@ -1613,7 +1623,7 @@ window.ODOUR_SURVEY = {
 							value: "No",
 							origin: "wording",
 							note: "This is the switch for the Source on site investigation and On-site findings parts. It can be answered whether or not a 360 assessment was done.",
-							decision: "Moved here from under the 360 Degree Survey heading. The live form cannot put an ordinary question after a block the officer adds over and over, so the 360 Degree Survey part now holds only the +360 assessment block. Engineering review of the RSHL v7 prototype, 9 Dec 2026."
+							decision: "Moved here from under the 360 Degree Survey heading. The live form cannot put an ordinary question after a block the officer adds over and over, so the 360 Degree Survey part now holds only the +360 assessment block. Engineering review of the RSHL v7 prototype, 9 Dec 2026. Heather agreed on DRSS-3986, 14 December 2026."
 						}
 					]
 				}
@@ -1630,11 +1640,7 @@ window.ODOUR_SURVEY = {
 					addText: "+360 assessment",
 					startEmpty: true,
 					origin: "new",
-					decision: "The 360° assessment required Yes/No question is removed. The +360 assessment button cannot be hidden by an answer in the live form, so it is always shown and starts with no sites. Adding at least one site means a 360 assessment was done; adding none means it was not. Engineering review of the RSHL v7 prototype, 9 Dec 2026.",
-					question: [
-						{ lead: "Open question for RSHL:", text: "Do any reports or processes use the current 360° Assessment Completed answer? Removing the Yes/No question would affect them." },
-						{ lead: "Open question for RSHL:", text: "Do officers need to record that they deliberately decided a 360 assessment was not needed? With this change, “not needed” and “not done” both look like no sites added." }
-					],
+					decision: "The +360 assessment button cannot be hidden by an answer in the live form, so it is always shown and starts with no sites (engineering review of the RSHL v7 prototype, 9 Dec 2026). “360° assessment undertaken?” at the end of Initial Impression records whether a 360 assessment was done. It does not hide this block or the questions inside it (Heather (RSHL), after checking with Rachel, DRSS-3986, 14 December 2026).",
 					platform: [
 						{
 							lead: "Platform limitation:",
@@ -1863,8 +1869,7 @@ window.ODOUR_SURVEY = {
 			name: "Contact",
 			origin: "new",
 			detail: "Holds the people spoken to during the on-site visit.",
-			decision: "Contact is its own part, no longer inside Source on site investigation. The live form cannot hide an Add Contact button with an answer, so it is always shown and starts with no contacts. Engineering review of the RSHL v7 prototype, 9 Dec 2026.",
-			question: { lead: "Open question for RSHL:", text: "Could an officer need to record a contact without an on-site investigation, for example the person who reported the odour?" },
+			decision: "Contact is its own part, no longer inside Source on site investigation. The live form cannot hide an Add Contact button with an answer, so it is always shown and starts with no contacts. Engineering review of the RSHL v7 prototype, 9 Dec 2026. Heather agreed on DRSS-3986, 14 December 2026, so Add Contact is available even without an on-site investigation, as on other surveys.",
 			repeaters: [
 				{
 					id: "contacts",
