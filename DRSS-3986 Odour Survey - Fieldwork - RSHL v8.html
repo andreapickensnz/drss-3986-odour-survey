@@ -1427,7 +1427,7 @@ window.ODOUR_SURVEY = {
 		readerNotes: [
 			{
 				heading: "Three passes, each one optional after the first.",
-				text: "The officer starts at the place where the odour is alleged and records an initial impression: wind, then ten fixed minute readings, entering each time manually, of how strong the odour is, what it smells like and how pleasant it is. From that they decide whether there is a nuisance and whether an on-site investigation is required. A 360 assessment is optional: one set of readings at each different site around the alleged source — upwind, downwind and so on — added with +360 assessment. The officer answers 360° assessment undertaken? to record whether one was done, including when no sites are added. That answer is a record only: +360 assessment is always available. If the source can be identified they complete an on-site investigation, and On-site investigation required = Yes switches those parts on."
+				text: "The officer starts at the place where the odour is alleged and records an initial impression: wind, then ten fixed minute readings, entering each time manually, of how strong the odour is, what it smells like and how pleasant it is. From that they decide whether there is a nuisance and whether an on-site investigation is required. A 360 assessment is optional: one set of readings at each different site around the alleged source — upwind, downwind and so on — added with +360 assessment. The officer answers 360° assessment undertaken? to record whether one was done, including when no sites are added. +360 assessment is always available, but the questions inside each site only appear when the answer is Yes, the same way Species Found works in Pest Plant Inspection. If the source can be identified they complete an on-site investigation, and On-site investigation required = Yes switches those parts on."
 			},
 		]
 	},
@@ -1613,7 +1613,11 @@ window.ODOUR_SURVEY = {
 							value: "No",
 							origin: "wording",
 							detail: "Renamed from 360° assessment required. Heather (RSHL), after checking with Rachel, DRSS-3986, 14 December 2026: “Can we reword to 360° assessment undertaken? Yes/No (non-conditional)? Then there is a documented decision if no 360 survey parts are added.”",
-							decision: "A record only. It does not show or hide anything: the +360 assessment button and the questions inside each site stay available whatever the answer. No means the officer decided a 360 assessment was not done."
+							decision: "The answer is saved as the documented decision, and it also controls the questions inside each 360 assessment site. The +360 assessment button always shows. The questions in a site only appear when the answer is Yes. If an officer answers No and taps +360 assessment, the site appears but its questions don't. This works the same way as Pest Plant Inspection, where Species Found = Yes shows the questions inside each Infestation Detail (Andrea, 22 December 2026, from the Pest Plant setup and the Fieldwork form code).",
+							question: [
+								{ lead: "Open question for RSHL:", text: "Heather asked for this question to be non-conditional (a record only). This version shows the other choice: the answer also controls the questions inside each 360 assessment site, so an officer cannot record 360 readings after answering No. Which do you prefer? Both keep the documented decision when no sites are added." },
+								{ lead: "Open question for Datacom Engineering:", text: "Can the questions inside each 360 assessment site be shown only when 360° assessment undertaken? = Yes, in both Datascape and the Fieldwork app, the way Pest Plant Inspection does it with Species Found and Infestation Detail? On the phone the rule only carries across when the section inside the site has a visible heading, so this version gives it one (Site readings)." }
+							]
 						},
 						{
 							id: "onsiteRequired",
@@ -1640,7 +1644,7 @@ window.ODOUR_SURVEY = {
 					addText: "+360 assessment",
 					startEmpty: true,
 					origin: "new",
-					decision: "The +360 assessment button cannot be hidden by an answer in the live form, so it is always shown and starts with no sites (engineering review of the RSHL v7 prototype, 9 Dec 2026). “360° assessment undertaken?” at the end of Initial Impression records whether a 360 assessment was done. It does not hide this block or the questions inside it (Heather (RSHL), after checking with Rachel, DRSS-3986, 14 December 2026).",
+					decision: "The +360 assessment button cannot be hidden by an answer in the live form, so it is always shown and starts with no sites (engineering review of the RSHL v7 prototype, 9 Dec 2026). “360° assessment undertaken?” at the end of Initial Impression records whether a 360 assessment was done. The button stays shown whatever the answer, but the questions inside each site (under Site readings) only appear when the answer is Yes.",
 					platform: [
 						{
 							lead: "Platform limitation:",
@@ -1648,6 +1652,13 @@ window.ODOUR_SURVEY = {
 						}
 					],
 					detail: "One set of readings per site. As many sites as the sweep needs. Not another ten minutes, and not a section of the site where the initial impression was taken.",
+					sections: [
+						{
+					name: "Site readings",
+					origin: "new",
+					conditionText: "Show section if 360° assessment undertaken? = Yes",
+					showWhen: { field: "assessmentUndertaken", equals: "Yes" },
+					decision: "The questions for each site sit under a visible Site readings heading so the Yes/No rule carries across to the Fieldwork app. Pest Plant's Infestation Species, Control and Species Management sections all show their headings for the same reason.",
 					fields: [
 						{
 							id: "site360Location",
@@ -1734,6 +1745,8 @@ window.ODOUR_SURVEY = {
 								type: "text",
 								origin: "new"
 							}
+					]
+						}
 					]
 				}
 			]
